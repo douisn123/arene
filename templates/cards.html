@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Cards{% endblock %}
+
+{% block content %}
+
+<h2>Your fictional cards</h2>
+
+<p class="muted">
+  Manage your demonstration cards.
+  These are not real payment cards.
+</p>
+
+{% if cards %}
+  {% for c in cards %}
+
+    <section class="panel">
+
+      <div class="card {{ c.id }} {{ 'frozen' if c.id in frozen }}">
+
+        <div>
+          {{ c.name }}
+          <small>{{ c.kind }} · SPECIMEN</small>
+        </div>
+
+        <code>•••• •••• •••• {{ c.last }}</code>
+
+      </div>
+
+      <form method="post">
+        <input
+          type="hidden"
+          name="csrf"
+          value="{{ csrf_token }}"
+        >
+
+        <input
+          type="hidden"
+          name="card"
+          value="{{ c.id }}"
+        >
+
+        <button class="ghost" type="submit">
+          {{ 'Unfreeze' if c.id in frozen else 'Freeze' }} card
+        </button>
+      </form>
+
+      <p class="muted">
+        Status:
+        {{ 'Frozen in demo' if c.id in frozen else 'Active in demo' }}
+      </p>
+
+    </section>
+
+  {% endfor %}
+{% else %}
+  <section class="panel">
+    <p class="muted">No demonstration cards available.</p>
+  </section>
+{% endif %}
+
+<p class="muted">
+  Freezing or unfreezing only changes the simulated card status.
+  No real payment card is connected.
+</p>
+
+{% endblock %}

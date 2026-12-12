@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Direct Debits{% endblock %}
+
+{% block content %}
+<section class="panel">
+
+  <h2>Direct debits</h2>
+
+  <p class="muted">
+    Manage your recurring payments.
+  </p>
+
+  {% if debits %}
+    {% for d in debits %}
+      <div class="row">
+
+        <div>
+          {{ d.name }}
+
+          <small>
+            {{ d.amount|eur }}
+            · Day {{ d.day }}
+            · {{ 'Paused' if d.id in paused else 'Active' }}
+          </small>
+        </div>
+
+        <form method="post">
+          <input
+            type="hidden"
+            name="csrf"
+            value="{{ csrf_token }}"
+          >
+
+          <input
+            type="hidden"
+            name="debit"
+            value="{{ d.id }}"
+          >
+
+          <button class="ghost" type="submit">
+            {{ 'Resume' if d.id in paused else 'Pause' }}
+          </button>
+        </form>
+
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="muted">
+      direct debits available.
+    </p>
+  {% endif %}
+
+  <p class="muted">
+    These are fictional recurring payments.
+    No real money is withdrawn from any account.
+  </p>
+
+</section>
+{% endblock %}

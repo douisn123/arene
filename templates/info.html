@@ -1,0 +1,23 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="panel">
+
+  <h2>{{ title }}</h2>
+
+  <p>{{ text }}</p>
+
+  <p class="muted">
+    GLOBAL BANK.
+  </p>
+
+  <a class="button" href="/login">
+    Return to the demo
+  </a>
+
+</section>
+{% endblock %}
+```

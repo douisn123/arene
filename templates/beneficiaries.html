@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Beneficiaries{% endblock %}
+
+{% block content %}
+
+<section class="panel">
+
+  <h2>Fictional beneficiaries</h2>
+
+  <p class="muted">
+    Manage your demonstration beneficiaries.
+  </p>
+
+  {% if beneficiaries %}
+    {% for b in beneficiaries %}
+
+      <div class="row">
+        <div>
+          {{ b.name }}
+
+          <small>
+            {{ b.bank }} · IBAN: {{ b.iban }} · BIC: {{ b.bic }}
+          </small>
+
+          <small>
+            {{ b.email }} · {{ b.address }}
+          </small>
+        </div>
+
+        <a
+          class="ghost"
+          style="align-self:center"
+          href="/transfer?beneficiary={{ b.id }}"
+        >
+          Select
+        </a>
+      </div>
+
+    {% endfor %}
+  {% else %}
+    <p class="muted">
+      No demonstration beneficiaries available.
+    </p>
+  {% endif %}
+
+</section>
+
+<section class="panel" id="add">
+
+  <h2>Add a beneficiary</h2>
+
+  <p class="muted">
+    Enter fictional information for demonstration purposes only.
+  </p>
+
+  <form method="post" autocomplete="off">
+
+    <input
+      type="hidden"
+      name="csrf"
+      value="{{ csrf_token }}"
+    >
+
+    <label>
+      Name
+      <input
+        name="name"
+        maxlength="30"
+        placeholder="Jane Example"
+        required
+      >
+    </label>
+
+    <label>
+      IBAN
+      <input
+        name="iban"
+        maxlength="34"
+        placeholder="FR76 XXXX XXXX "
+        
+              >
+    </label>
+
+    <label>
+      Demo BIC
+      <input
+        name="bic"
+        maxlength="11"
+        placeholder="DEMOFRXX"
+        pattern="[A-Za-z0-9]{4,11}"
+        required
+      >
+    </label>
+
+    <label>
+      Bank
+      <input
+        name="bank"
+        maxlength="30"
+        placeholder="Sample Bank"
+        required
+      >
+    </label>
+
+    <label>
+      Email
+      <input
+        name="email"
+        type="email"
+        maxlength="40"
+        placeholder="jane@example.com"
+        required
+      >
+    </label>
+
+    <label>
+      Address
+      <input
+        name="address"
+        maxlength="50"
+        placeholder="3 Example Avenue"
+        required
+      >
+    </label>
+
+    <button class="button" type="submit">
+      Add beneficiary
+    </button>
+
+  </form>
+
+  <p class="muted">
+    Do not enter real banking details.
+    These beneficiaries are fictional.
+  </p>
+
+</section>
+
+{% endblock %}

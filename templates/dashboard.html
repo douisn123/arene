@@ -1,0 +1,71 @@
+html
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h2>My accounts</h2>
+
+<p class="muted">
+  account overview · All balances.
+</p>
+
+<section class="panel balance">
+  <small>CURRENT ACCOUNT · BALANCE</small>
+  <strong>{{ balance|eur }}</strong>
+</section>
+
+<a class="panel balance" style="display:block" href="/savings">
+  <small>SAVINGS ACCOUNT · BALANCE</small>
+  <strong>{{ savings|eur }}</strong>
+</a>
+
+<div class="tiles">
+  {% for url, icon, label in [
+    ('/savings','◈','Savings'),
+    ('/transfer','⇄','Transfers'),
+    ('/beneficiaries','☺','Recipients'),
+    ('/cards','▭','Cards'),
+    ('/direct-debits','↻','Direct debits'),
+    ('/credit-centre','%','Credit centre'),
+    ('/statements','≡','Statements'),
+    ('/my-data','◉','My data')
+  ] %}
+    <a href="{{ url }}">
+      <i>{{ icon }}</i>
+      {{ label }}
+    </a>
+  {% endfor %}
+</div>
+
+<section class="panel">
+
+  <h2>Recent activity</h2>
+
+  {% if transactions %}
+    {% for t in transactions %}
+      <div class="row">
+        <div>
+          {{ t.label }}
+          <small>{{ t.date }}</small>
+        </div>
+
+        <b class="{{ 'plus' if t.amount > 0 else 'minus' }}">
+          {{ t.amount|eur }}
+        </b>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="muted">
+      No activity available yet.
+    </p>
+  {% endif %}
+
+  <p class="muted">
+    All transactions.
+  </p>
+
+</section>
+
+{% endblock %}

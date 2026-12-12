@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Transfer Preview{% endblock %}
+
+{% block content %}
+<section class="panel preview">
+
+  <span class="stamp" aria-hidden="true">TRANSFER</span>
+
+  <small>ON-SCREEN PREVIEW · SENT TO THE BENEFICIARY</small>
+
+  <h2>TRANSFER confirmation</h2>
+
+  <div class="row">
+    <div>
+      <small>Beneficiary</small>
+      {{ t.name }}
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <small>Fictional email</small>
+      {{ t.email }}
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <small> amount</small>
+      {{ t.amount|eur }}
+    </div>
+  </div>
+
+  <p class="muted">
+    Global B a n k.
+  </p>
+
+</section>
+
+<a class="button" href="/dashboard">Back to accounts</a>
+{% endblock %}
+```

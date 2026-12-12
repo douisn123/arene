@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Sign in{% endblock %}
+{% block page %}signin-page{% endblock %}
+
+{% block content %}
+<div class="login">
+
+  <section class="pitch">
+    <h2>Global B a n k SERVICE, everywhere with you</h2>
+
+    <p class="muted">
+      Explore a fictional banking experience.
+    </p>
+
+    <ul>
+      <li>Explore a multi-currency account</li>
+      <li>Manage a fictional payment card</li>
+      <li></li>
+    </ul>
+
+    <div class="bankcard" role="img" aria-label="Fictional specimen card">
+      <div class="top">
+        <b>Global B a n k</b>
+        <small>SPECIMEN</small>
+      </div>
+
+      <i class="chip"></i>
+
+      <code>**** **** **** 1209</code>
+
+      <div class="bottom">
+        <div>
+          <small>CARDHOLDER</small>
+          Global B a n k 
+        </div>
+
+        <div>
+          <small>EXPIRES</small>
+          12/29
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Sign in</h2>
+
+    <p class="muted">
+      
+    </p>
+
+    <form method="post" autocomplete="off">
+      <input type="hidden" name="csrf" value="{{ csrf_token }}">
+
+      <label>
+        Email address
+        <input
+          type="email"
+          name="email"
+          value="{{ email }}"
+          required
+        >
+      </label>
+
+      <label>
+        Password
+        <input
+          type="password"
+          name="password"
+          value="{{ password }}"
+          required
+        >
+      </label>
+
+      <button class="button" type="submit">
+        Sign
+      </button>
+    </form>
+
+    <p class="muted">
+      Global B a n k.
+    </p>
+  </section>
+
+</div>
+{% endblock %}

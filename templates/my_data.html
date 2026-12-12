@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}My data{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h2>My data</h2>
+
+  <p class="muted">
+    Demo customer profile · Read-only information
+  </p>
+
+  {% for label, value in [
+    ('Name', 'Demo Customer'),
+    ('Email', email),
+    ('Address', '1 Example Street, Sample City'),
+    ('Phone', 'Not provided')
+  ] %}
+    <div class="row">
+      <div>
+        <small>{{ label }}</small>
+        {{ value }}
+      </div>
+    </div>
+  {% endfor %}
+
+  <p class="muted">
+  
+    Global B a n k SERVICE.
+  </p>
+</section>
+{% endblock %}

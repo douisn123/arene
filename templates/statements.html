@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Statements{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h2>Statements</h2>
+
+  <p class="muted">Your account activity</p>
+
+  {% if transactions %}
+    {% for t in transactions %}
+      <div class="row">
+        <div>
+          {{ t.label }}
+          <small>{{ t.date }}</small>
+        </div>
+
+        <b class="{{ 'plus' if t.amount > 0 else 'minus' }}">
+          {{ t.amount|eur }}
+        </b>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="muted">No transactions available yet.</p>
+  {% endif %}
+
+  <a class="button" href="/statements/download">
+    Save activity (CSV)
+  </a>
+
+  <p class="muted">
+    This statement is for demonstration purposes only.
+  </p>
+</section>
+{% endblock %}
