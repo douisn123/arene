@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Direct debits{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>Direct debits</h2>
+  {% for d in debits %}
+  <div class="row"><div>{{ d.name }}<small>{{ d.amount|eur }} · day {{ d.day }} · {{ 'Paused' if d.id in paused else 'Active' }}</small></div>
+    <form method="post"><input type="hidden" name="csrf" value="{{ csrf_token }}"><input type="hidden" name="debit" value="{{ d.id }}">
+      <button class="ghost">{{ 'Resume' if d.id in paused else 'Pause' }}</button></form></div>
+  {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>My accounts</h2>
+<section class="panel balance">
+  <small>CURRENT ACCOUNT · FICTIONAL BALANCE</small>
+  <strong>{{ balance|eur }}</strong>
+</section>
+<a class="panel balance" style="display:block" href="/savings">
+  <small>SAVINGS ACCOUNT · FICTIONAL BALANCE</small>
+  <strong>{{ savings|eur }}</strong>
+</a>
+<div class="tiles">
+  {% for url, icon, label in [('/savings','◈','Savings'),('/transfer','⇄','Transfers'),('/beneficiaries','☺','Recipients'),('/cards','▭','Cards'),('/direct-debits','↻','Direct debits'),('/credit-centre','%','Credit centre'),('/statements','≡','Statements'),('/my-data','◉','My data')] %}
+    <a href="{{ url }}"><i>{{ icon }}</i>{{ label }}</a>
+  {% endfor %}
+</div>
+<section class="panel">
+  <h2>Recent activity</h2>
+  {% for t in transactions %}
+    <div class="row"><div>{{ t.label }}<small>{{ t.date }}</small></div>
+      <b class="{{ 'plus' if t.amount > 0 }}">{{ t.amount|eur }}</b></div>
+  {% endfor %}
+</section>
+{% endblock %}
